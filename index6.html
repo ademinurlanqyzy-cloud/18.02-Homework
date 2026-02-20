@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+    body {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+    .app {
+    width: 850px;
+    max-width: 95%;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    animation: fadeIn 0.4s ease;
+    }
+    .app h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    }
+    .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    justify-content: center;
+    }
+    input, select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+    }
+
+    input:focus, select:focus {
+    border-color: #4facfe;
+    box-shadow: 0 0 0 3px rgba(79,172,254,0.2);
+    }
+
+    button {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    background: #4facfe;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+    }
+
+    button:hover {
+    background: #3a8de0;
+    transform: translateY(-2px);
+    }
+    #list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    }
+    #list li {
+    background: #f7f9fc;
+    padding: 14px 16px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.25s;
+    border: 1px solid #e5eaf1;
+    }
+
+    #list li:hover {
+    transform: scale(1.01);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    #list strong {
+    color: #333;
+    font-size: 15px;
+    }
+    #list small {
+    color: #888;
+    margin-left: 6px;
+    }
+    .badge {
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    }
+    .row select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: #ffffff;
+    border: 1px solid #dfe6ee;
+    padding: 10px 40px 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.25s ease;
+    }
+    .row select {
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%23666' height='20' viewBox='0 0 20 20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M5 7l5 5 5-5H5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    }
+    .row select:hover {
+    border-color: #4facfe;
+    box-shadow: 0 4px 12px rgba(79,172,254,0.2);
+    }
+    .row select:focus {
+    border-color: #4facfe;
+    box-shadow: 0 0 0 3px rgba(79,172,254,0.25);
+    }
+    .row select:active {
+    transform: scale(0.98);
+    }
+    .row input {
+    border: 1px solid #dfe6ee;
+    }
+
+    #reset {
+    background: linear-gradient(135deg, #ff6a6a, #ff3d3d);
+    }
+
+    #reset:hover {
+    background: linear-gradient(135deg, #e05555, #e60000);
+    }
+    </style>
+</head>
+<body>
+    <div class="app">
+  <h2>Students: Search + Filter + Sort</h2>
+
+  <div class="row">
+    <input id="search" type="text" placeholder="Поиск по имени..." />
+
+    <select id="course">
+      <option value="all">Все курсы</option>
+      <option value="1">1 курс</option>
+      <option value="2">2 курс</option>
+      <option value="3">3 курс</option>
+    </select>
+
+    <select id="surname">
+    </select>
+
+    <select id="sort">
+      <option value="none">Без сортировки</option>
+      <option value="az">A → Z</option>
+      <option value="za">Z → A</option>
+    </select>
+
+    <button id="reset">Reset</button>
+  </div>
+
+  <ul id="list"></ul>
+</div>
+<script>
+    const students = [
+    { name: "Ayan", surname: "Nurzhan", age: 19, course: 1 },
+    { name: "Merey", surname: "Alim", age: 20, course: 2 },
+    { name: "Sanzhar", surname: "Tore", age: 18, course: 1 },
+    { name: "Kamila", surname: "Erkin", age: 21, course: 3 },
+    { name: "Dias", surname: "Rysbek", age: 20, course: 2 },
+    { name: "Amina", surname: "Zhapar", age: 19, course: 1 },
+    { name: "Arsen", surname: "Kudaibergen", age: 22, course: 3 },
+    { name: "Madina", surname: "Sapar", age: 20, course: 2 },
+    { name: "Alikhan", surname: "Baitas", age: 18, course: 1 },
+    { name: "Tomiris", surname: "Kasen", age: 19, course: 1 },
+    { name: "Nurali", surname: "Serzhan", age: 21, course: 3 },
+    { name: "Dana", surname: "Mukhtar", age: 20, course: 2 },
+    { name: "Islam", surname: "Oraz", age: 22, course: 3 },
+    { name: "Aruzhan", surname: "Nurlan", age: 19, course: 1 },
+    { name: "Ramazan", surname: "Daulet", age: 20, course: 2 },
+    { name: "Sabina", surname: "Zhanybek", age: 18, course: 1 },
+    { name: "Adil", surname: "Kairatuly", age: 21, course: 3 }
+    ];
+    const list = document.querySelector("#list");
+    const searchInput = document.querySelector("#search");
+    const courseSelect = document.querySelector("#course");
+    const surnameSelect = document.querySelector("#surname"); 
+    const sortSelect = document.querySelector("#sort");
+    const resetBtn = document.querySelector("#reset");
+
+
+    function fillSurnames() {
+    const uniqueSurnames = [...new Set(students.map(s => s.surname))].sort();
+    surnameSelect.innerHTML = '<option value="all">Все фамилии</option>';
+    uniqueSurnames.forEach(surname => {
+        surnameSelect.innerHTML += `<option value="${surname}">${surname}</option>`;
+    });
+    }
+
+
+    function render(arr) {
+    list.innerHTML = "";
+    arr.forEach(function(s) {
+        list.innerHTML += `
+        <li>
+            <strong>${s.name} ${s.surname}</strong> 
+            <small>(${s.age} лет)</small>
+            <span class="badge">Course: ${s.course}</span>
+        </li>
+        `;
+    });
+    }
+
+
+    function applyAll() {
+    const text = searchInput.value.toLowerCase().trim();
+    const courseValue = courseSelect.value;
+    const surnameValue = surnameSelect.value;
+    const sortValue = sortSelect.value;
+
+    let result = students;
+
+    
+    if (text !== "") {
+        result = result.filter(s => s.name.toLowerCase().includes(text));
+    }
+
+    if (courseValue !== "all") {
+        result = result.filter(s => s.course === Number(courseValue));
+    }
+
+    
+    if (surnameValue !== "all") {
+        result = result.filter(s => s.surname === surnameValue);
+    }
+
+    if (sortValue === "az") {
+        result = [...result].sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sortValue === "za") {
+        result = [...result].sort((a, b) => b.name.localeCompare(a.name));
+    }
+
+    render(result);
+    }
+    searchInput.addEventListener("input", applyAll);
+    courseSelect.addEventListener("change", applyAll);
+    surnameSelect.addEventListener("change", applyAll);
+    sortSelect.addEventListener("change", applyAll);
+
+    resetBtn.addEventListener("click", function() {
+    searchInput.value = "";
+    courseSelect.value = "all";
+    surnameSelect.value = "all";
+    sortSelect.value = "none";
+    render(students);
+    });
+
+
+    fillSurnames();
+    render(students);
+
+
+</script>
+</body>
+</html>

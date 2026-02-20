@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Language Switcher</title>
+   <style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 50px;
+    }
+
+    button {
+        padding: 8px 16px;
+        margin: 0 5px;
+        cursor: pointer;
+        border: none;
+        background: #00c3ff;
+        color: white;
+        border-radius: 5px;
+        transition: background 0.2s;
+    }
+
+    button:hover {
+        background: #0099cc;
+    }
+   </style>
+</head>
+<body>
+
+<div class="lang-switcher" id="langSwitcher">
+    <button data-lang="kz">KZ</button>
+    <button data-lang="ru">RU</button>
+    <button data-lang="en">EN</button>
+</div>
+
+<h1 id="title">Welcome</h1>
+<p id="description">This is a sample description text.</p>
+
+<script>
+    const langSwitcher = document.getElementById("langSwitcher");
+    const title = document.getElementById("title");
+    const description = document.getElementById("description");
+    const content = {
+        kz: {
+            title: "Қош келдіңіз",
+            description: "Бұл мысал сипаттамасы мәтіні."
+        },
+        ru: {
+            title: "Добро пожаловать",
+            description: "Это пример текста описания."
+        },
+        en: {
+            title: "Welcome",
+            description: "This is a sample description text."
+        }
+    };
+    langSwitcher.addEventListener("click", function(e) {
+        const lang = e.target.dataset.lang;
+        if (!lang) return;
+        title.textContent = content[lang].title;
+        description.textContent = content[lang].description;
+    });
+</script>
+</body>
+</html>

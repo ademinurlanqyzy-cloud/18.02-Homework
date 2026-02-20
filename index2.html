@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Portfolio Navigation</title>
+    <style>
+         body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+        }
+        .nav {
+            display: flex;
+            gap: 30px;
+            padding: 20px 40px;
+            background: #222;
+            color: white;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-item:hover {
+            color: #00c3ff;
+        }
+
+        .nav-item.active {
+            color: #00c3ff;
+        }
+
+        .content {
+            padding: 40px;
+        }
+        .section {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            position: absolute;
+            transition: all 0.4s ease;
+        }
+        .section.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+    <div class="nav-item active" data-section="home">Home</div>
+    <div class="nav-item" data-section="portfolio">Portfolio</div>
+    <div class="nav-item" data-section="blog">Blog</div>
+    <div class="nav-item" data-section="contact">Contact</div>
+</nav>
+
+<main class="content">
+
+    <section class="section show" id="home">
+        <h1>Home</h1>
+        <p>Welcome to my website.</p>
+    </section>
+
+    <section class="section" id="portfolio">
+        <h1>Portfolio</h1>
+        <p>My projects are shown here.</p>
+    </section>
+
+    <section class="section" id="blog">
+        <h1>Blog</h1>
+        <p>Articles and thoughts.</p>
+    </section>
+
+    <section class="section" id="contact">
+        <h1>Contact</h1>
+        <p>Get in touch with me.</p>
+    </section>
+
+</main>
+
+<script>
+    const nav = document.getElementById("nav");
+    const navItems = document.querySelectorAll(".nav-item");
+    const sections = document.querySelectorAll(".section");
+
+    nav.addEventListener("click", function(e) {
+
+        const clicked = e.target.dataset.section;
+
+        if (!clicked) return;
+        navItems.forEach(item => item.classList.remove("active"));
+        e.target.classList.add("active");
+        sections.forEach(section => {
+            section.classList.remove("show");
+
+            if (section.id === clicked) {
+                section.classList.add("show");
+            }
+        });
+
+    });
+</script>
+</body>
+</html>
